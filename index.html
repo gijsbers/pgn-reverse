@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#18372f">
+  <meta name="description" content="pgn-reverse, pgn-list and pgn-count: three Linux command-line programs for managing chess PGN files.">
+  <link rel="canonical" href="https://gijsbers.github.io/pgn-reverse/">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./style.css">
+  <title>pgn-reverse — PGN command-line tools</title>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./">pgn-reverse</a>
+      <nav aria-label="Main navigation">
+        <a href="#tools">Tools</a>
+        <a href="#examples">Examples</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/gijsbers/pgn-reverse">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="content" class="container">
+    <section class="intro" aria-labelledby="page-title">
+      <p class="kicker">Chess PGN utilities for Linux</p>
+      <h1 id="page-title">Three tools for PGN files</h1>
+      <p>Reverse the order of games, list game details, or count games and results. Small command-line programs written in C99, with no external library dependencies.</p>
+    </section>
+
+    <section id="tools" class="section" aria-labelledby="tools-title">
+      <h2 id="tools-title">Tools</h2>
+      <div class="tools">
+        <article class="tool">
+          <h3>pgn-reverse</h3>
+          <p>Reverse all games in a PGN file, or select games from the beginning or end. Moves, comments and variations stay with their game.</p>
+          <pre><code>pgn-reverse games.pgn reversed.pgn</code></pre>
+        </article>
+        <article class="tool">
+          <h3>pgn-list</h3>
+          <p>List each game's players, ratings, site, year, ECO code and result on one line.</p>
+          <pre><code>pgn-list games.pgn</code></pre>
+        </article>
+        <article class="tool">
+          <h3>pgn-count</h3>
+          <p>Count games in one or more files, with optional totals for wins, draws and undecided games.</p>
+          <pre><code>pgn-count --results games.pgn</code></pre>
+        </article>
+      </div>
+    </section>
+
+    <section id="examples" class="section" aria-labelledby="examples-title">
+      <div class="section-header">
+        <h2 id="examples-title">Examples</h2>
+        <p>Illustrative output for a file containing four games.</p>
+      </div>
+      <div class="terminal" aria-label="Example commands and output">
+        <div class="terminal-title">Terminal</div>
+        <pre><code><span class="prompt">$</span> pgn-count --results games.pgn
+<span class="output">games.pgn: 4 games; white wins: 2;
+black wins: 1; draws: 1; undecided: 0</span>
+
+<span class="prompt">$</span> pgn-list --no-filename games.pgn
+<span class="output">Chen 1840 - Reed 1760 | Leuven | 2024 | C60 | 1-0
+Nolan 1930 - Sato 1885 | Utrecht | 2024 | D30 | 1/2-1/2
+Reed 1760 - Sato 1885 | Leuven | 2024 | B50 | 0-1
+Sato 1885 - Chen 1840 | Antwerp | 2024 | A28 | 1-0</span>
+
+<span class="prompt">$</span> pgn-reverse games.pgn newest-first.pgn
+<span class="output"># Writes a separate file with the games in reverse order.</span></code></pre>
+      </div>
+    </section>
+
+    <section id="install" class="section install" aria-labelledby="install-title">
+      <div class="section-header">
+        <h2 id="install-title">Build and install</h2>
+        <p>Requires a C99 compiler, <code>make</code> and a POSIX environment.</p>
+      </div>
+      <pre class="install-code"><code>git clone https://github.com/gijsbers/pgn-reverse.git
+cd pgn-reverse
+make release
+make test
+make install PREFIX="$HOME/.local"</code></pre>
+      <p class="note">Ensure <code>~/.local/bin</code> is in your <code>PATH</code>. See the <a href="https://github.com/gijsbers/pgn-reverse#readme">README</a> and the included manual pages for options such as <code>--head</code>, <code>--tail</code> and <code>--skip</code>.</p>
+      <p class="note">The input file is not changed. <code>pgn-reverse</code> writes a separate output file; it preserves each game's content but normalises separators between games. The tools do not check whether chess moves are legal.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 Bert Gijsbers · GPL-3.0</span>
+      <span><a href="https://gijsbers.github.io/">All projects</a> · <a href="https://github.com/gijsbers/pgn-reverse">Source code</a></span>
+    </div>
+  </footer>
+</body>
+</html>
